@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details - ShopHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .back-link {
+            padding: 10px 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin: 20px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .product-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .product-image {
+            background-color: #f0f0f0;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+            overflow: hidden;
+        }
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .product-category {
+            font-size: 14px;
+            color: #666;
+            background-color: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .product-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .product-price {
+            font-size: 36px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stars {
+            color: #ffd700;
+        }
+        .review-count {
+            color: #666;
+        }
+        .product-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .product-features {
+            margin-bottom: 30px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+        .feature-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        .add-to-cart {
+            flex: 1;
+            padding: 18px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .add-to-cart:hover {
+            background-color: #5a67d8;
+        }
+        .buy-now {
+            flex: 1;
+            padding: 18px;
+            background-color: #48bb78;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .buy-now:hover {
+            background-color: #38a169;
+        }
+        .product-specs {
+            margin-top: 40px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .specs-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .spec-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .spec-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .spec-value {
+            color: #777;
+        }
+        .reviews-section {
+            margin-top: 40px;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .review-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .reviewer-name {
+            font-weight: bold;
+            color: #333;
+        }
+        .review-date {
+            color: #999;
+            font-size: 14px;
+        }
+        .review-text {
+            color: #555;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">ShopHub</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Categories</a>
+            <a href="#">Deals</a>
+            <a href="#">Orders</a>
+            <a href="#">Cart (3)</a>
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <span>John Smith</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="back-link" onclick="goBack()">← Back to Products</a>
+
+    <div class="container">
+        <div class="product-detail">
+            <div class="product-image" id="productImage">
+                Wireless Bluetooth Headphones
+            </div>
+            <div class="product-info">
+                <div class="product-category" id="productCategory">Electronics</div>
+                <h1 class="product-title" id="productTitle">Premium Wireless Bluetooth Headphones</h1>
+                <div class="product-price" id="productPrice">$89.99</div>
+                <div class="product-rating">
+                    <div class="stars">★★★★★</div>
+                    <div class="review-count">(128 reviews)</div>
+                </div>
+                <div class="product-description" id="productDescription">
+                    Experience crystal-clear audio with our premium wireless Bluetooth headphones. 
+                    Featuring active noise cancellation, 30-hour battery life, and memory foam ear cups 
+                    for all-day comfort. Perfect for music lovers, gamers, and professionals.
+                </div>
+                
+                <div class="product-features">
+                    <h3>Key Features:</h3>
+                    <ul class="feature-list">
+                        <li>Active Noise Cancellation</li>
+                        <li>30-hour battery life</li>
+                        <li>Memory foam ear cups</li>
+                        <li>Bluetooth 5.2 connectivity</li>
+                        <li>Built-in microphone for calls</li>
+                        <li>Foldable design for portability</li>
+                    </ul>
+                </div>
+
+                <div class="quantity-selector">
+                    <label>Quantity:</label>
+                    <button class="quantity-btn" onclick="changeQuantity(-1)">-</button>
+                    <input type="text" class="quantity-input" id="quantity" value="1" readonly>
+                    <button class="quantity-btn" onclick="changeQuantity(1)">+</button>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    <button class="buy-now" onclick="buyNow()">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-specs">
+            <h2 class="specs-title">Product Specifications</h2>
+            <div class="specs-grid" id="specsGrid">
+                <div class="spec-item">
+                    <div class="spec-label">Brand</div>
+                    <div class="spec-value">AudioTech</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Model</div>
+                    <div class="spec-value">ATH-WB500</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Connectivity</div>
+                    <div class="spec-value">Bluetooth 5.2, 3.5mm Jack</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Battery Life</div>
+                    <div class="spec-value">30 hours (ANC on)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Charging Time</div>
+                    <div class="spec-value">2 hours (USB-C)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Weight</div>
+                    <div class="spec-value">265g</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Warranty</div>
+                    <div class="spec-value">2 years</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Color</div>
+                    <div class="spec-value">Black, Silver, Navy Blue</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <h2 class="specs-title">Customer Reviews (128)</h2>
+            <div class="review-item">
+                <div class="review-header">
+                    <div class="reviewer-name">Michael Johnson</div>
+                    <div class="review-date">October 15, 2023</div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <div class="review-text">
+                    Excellent headphones! The noise cancellation is amazing. Battery life lasts me all week.
+                </div>
+            </div>
+            <div class="review-item">
+                <div class="review-header">
+                    <div class="reviewer-name">Sarah Williams</div>
+                    <div class="review-date">September 28, 2023</div>
+                </div>
+                <div class="stars">★★★★☆</div>
+                <div class="review-text">
+                    Very comfortable and great sound quality. Wish the case was included though.
+                </div>
+            </div>
+            <div class="review-item">
+                <div class="review-header">
+                    <div class="reviewer-name">David Chen</div>
+                    <div class="review-date">September 10, 2023</div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <div class="review-text">
+                    Best purchase I've made this year. The audio quality is studio-level.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let quantity = 1;
+        
+        function changeQuantity(change) {
+            quantity = parseInt(document.getElementById('quantity').value);
+            quantity += change;
+            if (quantity < 1) quantity = 1;
+            if (quantity > 10) quantity = 10;
+            document.getElementById('quantity').value = quantity;
+        }
+        
+        function addToCart() {
+            const productName = document.getElementById('productTitle').textContent;
+            const productPrice = document.getElementById('productPrice').textContent;
+            const total = parseFloat(productPrice.replace('$', '')) * quantity;
+            
+            alert(`Added ${quantity} x ${productName} to cart\nTotal: $${total.toFixed(2)}\n\nIn Django, this would update the cart in session/database.`);
+        }
+        
+        function buyNow() {
+            const productName = document.getElementById('productTitle').textContent;
+            alert(`Proceeding to checkout for ${quantity} x ${productName}\n\nIn Django, this would redirect to checkout page.`);
+        }
+        
+        function goBack() {
+            alert('In Django, this would redirect back to home page or previous page.');
+            return false;
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            
+            if (productId) {
+                console.log(`In Django, this would fetch product details for ID: ${productId} from database.`);
+                
+                const colors = ['#e3f2fd', '#f3e5f5', '#e8f5e9', '#fff3e0'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                document.getElementById('productImage').style.backgroundColor = randomColor;
+            }
+        });
+    </script>
+</body>
+</html>

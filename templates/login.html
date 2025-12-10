@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopHub - Login</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            display: flex;
+            width: 900px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .left-section {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 50px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .right-section {
+            flex: 1;
+            padding: 50px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .tagline {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        .form-container {
+            display: none;
+        }
+        .form-container.active {
+            display: block;
+        }
+        .form-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #5a67d8;
+        }
+        .switch-form {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        .switch-form a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .switch-form a:hover {
+            text-decoration: underline;
+        }
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">ShopHub</div>
+            <div class="tagline">Your one-stop destination for all shopping needs. Join thousands of satisfied customers today.</div>
+        </div>
+        <div class="right-section">
+            <div id="login-form" class="form-container active">
+                <div class="form-title">Login to Your Account</div>
+                <div id="login-message" class="message"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div class="switch-form">
+                    Don't have an account? <a id="show-register">Register here</a>
+                </div>
+            </div>
+            
+            <div id="register-form" class="form-container">
+                <div class="form-title">Create New Account</div>
+                <div id="register-message" class="message"></div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm">Confirm Password</label>
+                        <input type="password" id="register-confirm" required>
+                    </div>
+                    <button type="submit" class="btn">Register</button>
+                </form>
+                <div class="switch-form">
+                    Already have an account? <a id="show-login">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const showRegister = document.getElementById('show-register');
+        const showLogin = document.getElementById('show-login');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginMessage = document.getElementById('login-message');
+        const registerMessage = document.getElementById('register-message');
+        const loginFormElement = document.getElementById('loginForm');
+        const registerFormElement = document.getElementById('registerForm');
+
+        showRegister.addEventListener('click', function() {
+            loginForm.classList.remove('active');
+            registerForm.classList.add('active');
+            loginMessage.style.display = 'none';
+            registerMessage.style.display = 'none';
+        });
+
+        showLogin.addEventListener('click', function() {
+            registerForm.classList.remove('active');
+            loginForm.classList.add('active');
+            loginMessage.style.display = 'none';
+            registerMessage.style.display = 'none';
+        });
+
+        loginFormElement.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            loginMessage.textContent = 'Logging in...';
+            loginMessage.className = 'message success';
+            loginMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                if (email && password) {
+                    loginMessage.textContent = 'Login successful! Redirecting...';
+                    loginMessage.className = 'message success';
+                    
+                    setTimeout(() => {
+                        alert('In Django, this would redirect to home page');
+                    }, 1000);
+                } else {
+                    loginMessage.textContent = 'Please fill in all fields';
+                    loginMessage.className = 'message error';
+                }
+            }, 1000);
+        });
+
+        registerFormElement.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            registerMessage.style.display = 'block';
+            
+            if (password !== confirm) {
+                registerMessage.textContent = 'Passwords do not match!';
+                registerMessage.className = 'message error';
+                return;
+            }
+            
+            if (!name || !email || !password || !confirm) {
+                registerMessage.textContent = 'Please fill in all fields';
+                registerMessage.className = 'message error';
+                return;
+            }
+            
+            registerMessage.textContent = 'Creating account...';
+            registerMessage.className = 'message success';
+            
+            setTimeout(() => {
+                registerMessage.textContent = 'Registration successful! You can now login.';
+                registerMessage.className = 'message success';
+                
+                setTimeout(() => {
+                    registerForm.classList.remove('active');
+                    loginForm.classList.add('active');
+                    registerMessage.style.display = 'none';
+                    loginFormElement.reset();
+                    registerFormElement.reset();
+                }, 1500);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

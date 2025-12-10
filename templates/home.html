@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopHub - Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .search-bar {
+            margin: 30px 0;
+            display: flex;
+            gap: 10px;
+        }
+        .search-bar input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .search-bar button {
+            padding: 15px 30px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .search-bar button:hover {
+            background-color: #5a67d8;
+        }
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover {
+            background-color: #f5f5f5;
+        }
+        .filter-btn.active {
+            background-color: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .product-image {
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 14px;
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .product-price {
+            font-size: 20px;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .product-category {
+            font-size: 14px;
+            color: #666;
+            background-color: #f0f0f0;
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .product-description {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.4;
+        }
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">ShopHub</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Categories</a>
+            <a href="#">Deals</a>
+            <a href="#">Orders</a>
+            <a href="#">Cart (3)</a>
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <span>John Smith</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands, or categories...">
+            <button>Search</button>
+        </div>
+
+        <div class="filters">
+            <div class="filter-btn active">All Products</div>
+            <div class="filter-btn">Electronics</div>
+            <div class="filter-btn">Clothing</div>
+            <div class="filter-btn">Books</div>
+            <div class="filter-btn">Home & Garden</div>
+            <div class="filter-btn">Sports</div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <div class="loading">Loading products...</div>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Bluetooth Headphones",
+                price: 89.99,
+                category: "Electronics",
+                description: "Premium noise-cancelling headphones with 30hr battery life.",
+                imageColor: "#e3f2fd"
+            },
+            {
+                id: 2,
+                name: "Casual Summer T-Shirt",
+                price: 24.99,
+                category: "Clothing",
+                description: "100% cotton t-shirt available in multiple colors.",
+                imageColor: "#f3e5f5"
+            },
+            {
+                id: 3,
+                name: "Programming Book Bundle",
+                price: 49.99,
+                category: "Books",
+                description: "Learn Python, JavaScript and web development.",
+                imageColor: "#e8f5e9"
+            },
+            {
+                id: 4,
+                name: "Smart Watch Series 5",
+                price: 199.99,
+                category: "Electronics",
+                description: "Track your fitness and receive notifications.",
+                imageColor: "#fff3e0"
+            },
+            {
+                id: 5,
+                name: "Ceramic Coffee Mug Set",
+                price: 29.99,
+                category: "Home & Garden",
+                description: "Set of 4 premium ceramic mugs.",
+                imageColor: "#fce4ec"
+            },
+            {
+                id: 6,
+                name: "Running Shoes",
+                price: 79.99,
+                category: "Sports",
+                description: "Lightweight running shoes with cushioning.",
+                imageColor: "#e0f2f1"
+            },
+            {
+                id: 7,
+                name: "Laptop Backpack",
+                price: 45.99,
+                category: "Electronics",
+                description: "Water-resistant backpack with laptop compartment.",
+                imageColor: "#f3e5f5"
+            },
+            {
+                id: 8,
+                name: "Cookware Set",
+                price: 129.99,
+                category: "Home & Garden",
+                description: "10-piece non-stick cookware set.",
+                imageColor: "#e8f5e9"
+            }
+        ];
+
+        const productsGrid = document.getElementById('productsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.querySelector('.search-bar input');
+        const searchBtn = document.querySelector('.search-bar button');
+
+        function displayProducts(productsArray) {
+            productsGrid.innerHTML = '';
+            
+            if (productsArray.length === 0) {
+                productsGrid.innerHTML = '<div class="no-results">No products found. Try a different search.</div>';
+                return;
+            }
+            
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.onclick = () => {
+                    alert(`In Django, this would redirect to product detail page for: ${product.name}\nProduct ID: ${product.id}`);
+                };
+                
+                productCard.innerHTML = `
+                    <div class="product-image" style="background-color: ${product.imageColor}">
+                        ${product.name}
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">$${product.price.toFixed(2)}</div>
+                        <div class="product-description">${product.description}</div>
+                    </div>
+                `;
+                
+                productsGrid.appendChild(productCard);
+            });
+        }
+
+        function filterProducts(category = 'All Products', searchTerm = '') {
+            let filtered = [...products];
+            
+            if (category !== 'All Products') {
+                filtered = filtered.filter(product => product.category === category);
+            }
+            
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(product => 
+                    product.name.toLowerCase().includes(term) ||
+                    product.description.toLowerCase().includes(term) ||
+                    product.category.toLowerCase().includes(term)
+                );
+            }
+            
+            displayProducts(filtered);
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const searchTerm = searchInput.value;
+                filterProducts(this.textContent, searchTerm);
+            });
+        });
+
+        searchBtn.addEventListener('click', function() {
+            const searchTerm = searchInput.value;
+            const activeCategory = document.querySelector('.filter-btn.active').textContent;
+            filterProducts(activeCategory, searchTerm);
+        });
+
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = searchInput.value;
+                const activeCategory = document.querySelector('.filter-btn.active').textContent;
+                filterProducts(activeCategory, searchTerm);
+            }
+        });
+
+        setTimeout(() => {
+            displayProducts(products);
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - ShopHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 40px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .profile-card {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: bold;
+            margin-right: 30px;
+        }
+        .profile-info h1 {
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .profile-email {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .member-since {
+            color: #888;
+            font-size: 14px;
+        }
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-box {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #eaeaea;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .info-item {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .info-value {
+            color: #333;
+            font-size: 16px;
+        }
+        .orders-section {
+            margin-top: 40px;
+        }
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .orders-table th {
+            background-color: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        .orders-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .orders-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        .order-id {
+            color: #667eea;
+            font-weight: bold;
+        }
+        .order-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .status-completed {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+        .status-processing {
+            background-color: #bee3f8;
+            color: #2a4365;
+        }
+        .status-pending {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+        .view-btn {
+            padding: 6px 15px;
+            background-color: transparent;
+            color: #667eea;
+            border: 1px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .view-btn:hover {
+            background-color: #667eea;
+            color: white;
+        }
+        .logout-btn {
+            display: block;
+            margin: 40px auto 0;
+            padding: 12px 40px;
+            background-color: #fed7d7;
+            color: #742a2a;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background-color: #fecaca;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">ShopHub</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Categories</a>
+            <a href="#">Orders</a>
+            <a href="#">Cart (3)</a>
+            <div class="user-info">
+                <div class="user-avatar">JS</div>
+                <span>John Smith</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar-large">JS</div>
+                <div class="profile-info">
+                    <h1>John Smith</h1>
+                    <div class="profile-email">john.smith@example.com</div>
+                    <div class="member-since">Member since: January 15, 2022</div>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Total Orders</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">$1,248</div>
+                    <div class="stat-label">Total Spent</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Wishlist Items</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Reviews Given</div>
+                </div>
+            </div>
+
+            <div class="section-title">Personal Information</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value">John Smith</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email Address</div>
+                    <div class="info-value">john.smith@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone Number</div>
+                    <div class="info-value">+1 (555) 123-4567</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Account Type</div>
+                    <div class="info-value">Premium Member</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Default Shipping Address</div>
+                    <div class="info-value">123 Main St, New York, NY 10001</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Last Login</div>
+                    <div class="info-value">Today, 10:30 AM</div>
+                </div>
+            </div>
+
+            <div class="orders-section">
+                <div class="section-title">Recent Orders</div>
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="order-id">#ORD-789456</td>
+                            <td>Oct 28, 2023</td>
+                            <td>Wireless Headphones × 1</td>
+                            <td>$94.99</td>
+                            <td><span class="order-status status-completed">Delivered</span></td>
+                            <td><button class="view-btn" onclick="viewOrder('ORD-789456')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-123456</td>
+                            <td>Oct 15, 2023</td>
+                            <td>T-Shirts × 2, Books × 1</td>
+                            <td>$79.98</td>
+                            <td><span class="order-status status-processing">Processing</span></td>
+                            <td><button class="view-btn" onclick="viewOrder('ORD-123456')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-654321</td>
+                            <td>Sep 5, 2023</td>
+                            <td>Programming Books × 3</td>
+                            <td>$159.97</td>
+                            <td><span class="order-status status-completed">Delivered</span></td>
+                            <td><button class="view-btn" onclick="viewOrder('ORD-654321')">View</button></td>
+                        </tr>
+                        <tr>
+                            <td class="order-id">#ORD-321654</td>
+                            <td>Aug 22, 2023</td>
+                            <td>Smart Watch × 1</td>
+                            <td>$214.99</td>
+                            <td><span class="order-status status-pending">Pending</span></td>
+                            <td><button class="view-btn" onclick="viewOrder('ORD-321654')">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        function viewOrder(orderId) {
+            alert(`In Django, this would show order details for: ${orderId}`);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('In Django, this would logout the user and redirect to login page.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Profile page loaded');
+        });
+    </script>
+</body>
+</html>
